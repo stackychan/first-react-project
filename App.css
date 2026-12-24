@@ -1,0 +1,17 @@
+.question-card {
+  background-color: white;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+  border: 1px solid lightgray;
+  width: 200px;
+}
+
+.question-card button {
+  background-color: royalblue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
