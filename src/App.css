@@ -1,17 +1,7 @@
-.question-card {
-  background-color: grey;
-  padding: 20px;
-  margin: 20px;
+.product-card {
+  border: 2px solid black;
+  width: 300px;
   border-radius: 10px;
-  border: 1px solid lightgray;
-  width: 200px;
-}
-
-.question-card button {
-  background-color: royalblue;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+  background-color: grey;
+  padding: 10px;
 }

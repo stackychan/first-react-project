@@ -1,38 +1,80 @@
 import React from "react";
-import "./App.css";
+import ProductCard from "./ProductCard.jsx";
 import { useState } from "react";
-import QuestionCard from "./QuestionCard.jsx";
+import "./App.css";
 
 function App() {
-  const [activeId, setActiveId] = useState(null);
+  const [products, setProducts] = useState([
+    {
+      id: 101,
+      name: "Black Hoodie",
+      price: 1499,
+      category: "Winter Wear",
+      inStock: true,
+    },
+    {
+      id: 102,
+      name: "Blue Jeans",
+      price: 1999,
+      category: "Denim",
+      inStock: false,
+    },
+    {
+      id: 103,
+      name: "White T-Shirt",
+      price: 699,
+      category: "Casual Wear",
+      inStock: true,
+    },
+    {
+      id: 104,
+      name: "Leather Jacket",
+      price: 3499,
+      category: "Winter Wear",
+      inStock: false,
+    },
+  ]);
+
+  const shoes = {
+    id: 105,
+    name: "Running Shoes",
+    price: 2500,
+    category: "Footwear",
+    inStock: true,
+  };
+
+  const add = function () {
+    setProducts((prev) => [...prev, shoes]);
+  };
+
+  const remove = function () {
+    setProducts((prev) => prev.filter(prev[4].id !== 105));
+  };
+
+  const clear = function () {
+    setProducts([]);
+  };
 
   return (
     <div>
-      <button onClick={() => setActiveId(1)}>Show React Answer</button>
+      <h1>Product Catalogue</h1>
+      <h2>Total Products: {products.length}</h2>
 
-      <button onClick={() => setActiveId(2)}>Show JavaScript Answer</button>
+      {products.map((product) => {
+        return (
+          <ProductCard
+            key={product.id}
+            name={product.name}
+            price={product.price}
+            category={product.category}
+            inStock={product.inStock}
+          />
+        );
+      })}
 
-      <button onClick={() => setActiveId(null)}>Hide all answers</button>
-
-      <QuestionCard
-        id={1}
-        isVisible={activeId === 1}
-        subject="React"
-        question="What are props?"
-      >
-        <p>Props are inputs passed to a component.</p>
-      </QuestionCard>
-
-      <QuestionCard
-        id={2}
-        isVisible={activeId === 2}
-        subject="JavaScript"
-        question="What is a closure?"
-      >
-        <p>
-          A closure allows a function to retain access to its surrounding scope.
-        </p>
-      </QuestionCard>
+      <button onClick={add}>Add Running Shoes</button>
+      <button onClick={remove}>Remove Running Shoes</button>
+      <button onClick={clear}>Clear Catalogue</button>
     </div>
   );
 }
