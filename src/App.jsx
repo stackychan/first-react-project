@@ -43,12 +43,18 @@ function App() {
     inStock: true,
   };
 
+  const hasShoes = products.some((product) => product.id === shoes.id);
+
   const add = function () {
     setProducts((prev) => [...prev, shoes]);
   };
 
   const remove = function () {
-    setProducts((prev) => prev.filter(prev[4].id !== 105));
+    setProducts((prev) => {
+      return prev.filter((product) => {
+        return product.id !== shoes.id;
+      });
+    });
   };
 
   const clear = function () {
@@ -72,9 +78,17 @@ function App() {
         );
       })}
 
-      <button onClick={add}>Add Running Shoes</button>
-      <button onClick={remove}>Remove Running Shoes</button>
-      <button onClick={clear}>Clear Catalogue</button>
+      <button onClick={add} disabled={hasShoes}>
+        Add Running Shoes
+      </button>
+      <button onClick={remove} disabled={!hasShoes}>
+        Remove Running Shoes
+      </button>
+      <button onClick={clear} disabled={products.length === 0}>
+        Clear Catalogue
+      </button>
+
+      {products.length === 0 && <p>No products available.</p>}
     </div>
   );
 }
