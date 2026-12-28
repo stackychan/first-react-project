@@ -61,10 +61,28 @@ function App() {
     setProducts([]);
   };
 
+  function toggleStock(id) {
+    setProducts((prev) => {
+      return prev.map((product) => {
+        if (product.id === id) {
+          return {
+            ...product,
+            inStock: !product.inStock,
+          };
+        }
+
+        return product;
+      });
+    });
+  }
+
   return (
     <div>
-      <h1>Product Catalogue</h1>
-      <h2>Total Products: {products.length}</h2>
+      <h1>Total Products: {products.length}</h1>
+      <h2>In Stock: 2</h2>
+      <h2>Out of Stock: 2</h2>
+
+      <button>Apply 10% Discount</button>
 
       {products.map((product) => {
         return (
@@ -74,6 +92,7 @@ function App() {
             price={product.price}
             category={product.category}
             inStock={product.inStock}
+            onToggleStock={() => toggleStock(product.id)}
           />
         );
       })}
