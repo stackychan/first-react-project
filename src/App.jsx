@@ -4,7 +4,7 @@ import { useState } from "react";
 import "./App.css";
 
 function App() {
-  const [products, setProducts] = useState([
+  const initialProducts = [
     {
       id: 101,
       name: "Black Hoodie",
@@ -33,7 +33,9 @@ function App() {
       category: "Winter Wear",
       inStock: false,
     },
-  ]);
+  ];
+
+  const [products, setProducts] = useState(initialProducts);
 
   const shoes = {
     id: 105,
@@ -76,13 +78,34 @@ function App() {
     });
   }
 
+  function applyDiscount() {
+    setProducts((prev) => {
+      return prev.map((product) => {
+        const discounted = product.price * 0.9;
+        return { ...product, price: Number(discounted.toFixed(2)) };
+      });
+    });
+  }
+
+  const inStockCount = products.filter((product) => {
+    return product.inStock;
+  }).length;
+
+  const outOfStockCount = products.length - inStockCount;
+
+  function resetCatalogue() {
+    setProducts([...initialProducts]);
+  }
+
   return (
     <div>
       <h1>Total Products: {products.length}</h1>
-      <h2>In Stock: 2</h2>
-      <h2>Out of Stock: 2</h2>
+      <h2>In Stock: {inStockCount}</h2>
+      <h2>Out of Stock: {outOfStockCount}</h2>
 
-      <button>Apply 10% Discount</button>
+      <button onClick={applyDiscount}>Apply 10% Discount</button>
+
+      <button onClick={resetCatalogue}>Reset Catalogue</button>
 
       {products.map((product) => {
         return (
